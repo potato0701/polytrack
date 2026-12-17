@@ -1,16 +1,19 @@
-# Web Proxy
+# Web Proxy (Ultraviolet)
 
     npm install
     npm run start
 
-Then open http://localhost:8080, paste a link (or a search term) and press Go.
-The site loads directly through the proxy (not in a frame); links, images, CSS,
-forms and most scripts are rewritten to stay inside the proxy.
+Open http://localhost:8080, enter a link (or a search term) and press Go.
+The site opens as a normal full page, rewritten in your browser by
+[Ultraviolet](https://github.com/titaniumnetwork-dev/Ultraviolet) (service worker) with a
+[bare server](https://github.com/tomphttp/bare-server-node) doing the fetching.
 
-The same port also works as a classic HTTP/HTTPS forward proxy
-(`curl -x http://localhost:8080 https://example.com`).
+Env vars:
+- `PORT` (default 8080), `HOST` (default 0.0.0.0)
+- `PROXY_AUTH=user:pass` require a login (recommended if hosted publicly)
+- `ALLOW_LOCAL=1` allow proxying localhost/private addresses (blocked by default)
 
-Env vars: `PORT` (default 8080), `HOST`, `PROXY_AUTH` (`user:pass`).
-
-Note: complex single-page apps (e.g. logins, video sites) may not work fully.
-If you host it publicly, set `PROXY_AUTH` so others can't use it.
+Notes:
+- Service workers require `http://localhost` or `https://`. If you host this on a
+  public domain, put it behind HTTPS.
+- Sites like Instagram may still block or challenge traffic coming from server/datacenter IPs.
