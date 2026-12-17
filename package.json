@@ -1,0 +1,11 @@
+{
+  "name": "simple-proxy",
+  "version": "1.0.0",
+  "description": "Simple HTTP/HTTPS forward proxy (with optional reverse-proxy mode)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": { "node": ">=16" },
+  "license": "MIT"
+}
